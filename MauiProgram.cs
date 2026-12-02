@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using TadweenMobile.Services;
 
 namespace TadweenMobile
 {
@@ -19,8 +20,13 @@ namespace TadweenMobile
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            // Navigation dependency injection
+            builder.Services.AddSingleton<
+                INavigationService, 
+                ShellNavigationService>();
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();
