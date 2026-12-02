@@ -7,8 +7,8 @@ namespace TadweenMobile.Constants;
     public static class AppRoutes
     {
         // Main application tabs
-        public const string Notes = "notes";
-        public const string Tasks = "tasks";
+        public const string Notes = "//notes";
+        public const string Tasks = "//tasks";
         public const string Profile = "profile";
 
         // Secondary pages
