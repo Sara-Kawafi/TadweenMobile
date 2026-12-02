@@ -3,12 +3,39 @@
     x:Class="TadweenMobile.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:TadweenMobile"
-    Title="TadweenMobile">
+    xmlns:views="clr-namespace:TadweenMobile.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False">
+
+    <!-- Authentication -->
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Route="login"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Shell.TabBarIsVisible="False" />
 
+    <!-- Main application navigation -->
+
+    <TabBar>
+
+        <ShellContent
+        Title="Notes"
+        Icon="notes_icon.svg"
+        Route="notes"
+        ContentTemplate="{DataTemplate views:NotesPage}" />
+
+        <ShellContent
+        Title="To-Do"
+        Icon="task_icon.svg"
+        Route="tasks"
+        ContentTemplate="{DataTemplate views:TasksPage}" />
+
+        <ShellContent
+        Title="Profile"
+        Icon="profile_icon.svg"
+        Route="profile"
+        ContentTemplate="{DataTemplate views:ProfilePage}" />
+
+    </TabBar>
 </Shell>
+
