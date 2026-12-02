@@ -25,6 +25,7 @@ namespace TadweenMobile
             builder.Services.AddSingleton<
                 INavigationService, 
                 ShellNavigationService>();
+            builder.Services.AddSingleton<NotesService>();
 
             builder.Services.AddTransient<LoginViewModel>();
 
