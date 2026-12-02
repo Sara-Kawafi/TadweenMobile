@@ -28,6 +28,8 @@ namespace TadweenMobile
             builder.Services.AddSingleton<NotesService>();
 
             builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<NoteEditorViewModel>();
+            builder.Services.AddTransient<NotesViewModel>();
 
 #if DEBUG
             builder.Logging.AddDebug();
