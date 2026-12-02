@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using TadweenMobile.Services;
+using TadweenMobile.ViewModels;
 
 namespace TadweenMobile
 {
@@ -24,6 +25,8 @@ namespace TadweenMobile
             builder.Services.AddSingleton<
                 INavigationService, 
                 ShellNavigationService>();
+
+            builder.Services.AddTransient<LoginViewModel>();
 
 #if DEBUG
             builder.Logging.AddDebug();
