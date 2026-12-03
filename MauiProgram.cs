@@ -26,10 +26,12 @@ namespace TadweenMobile
                 INavigationService, 
                 ShellNavigationService>();
             builder.Services.AddSingleton<NotesService>();
+            builder.Services.AddSingleton<TasksService>();
 
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<NoteEditorViewModel>();
             builder.Services.AddTransient<NotesViewModel>();
+            builder.Services.AddTransient<TasksViewModel>();
 
 #if DEBUG
             builder.Logging.AddDebug();
