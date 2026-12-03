@@ -15,6 +15,7 @@ public class NotesViewModel
         => _notesService.Notes;
 
     public ICommand AddNoteCommand { get; }
+    public ICommand EditNoteCommand { get; }
     public ICommand DeleteNoteCommand { get; }
 
     public NotesViewModel(INavigationService navigationService, NotesService notesService)
@@ -24,6 +25,15 @@ public class NotesViewModel
 
         AddNoteCommand = new Command(async () =>
             await _navigationService.NavigateToAsync(AppRoutes.NoteEditor));
+
+        EditNoteCommand = new Command<NotePreview>(async (note) =>
+        {
+            if (note is null) return;
+
+            _notesService.SelectedNote = note;
+
+            await _navigationService.NavigateToAsync(AppRoutes.NoteEditor);
+        });
 
         DeleteNoteCommand = new Command<NotePreview>((note) =>
         {
