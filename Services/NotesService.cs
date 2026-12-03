@@ -40,9 +40,12 @@ namespace TadweenMobile.Services
         {
             note.Title = title;
             note.Content = content;
+
             note.Preview = content.Length > 75
                 ? content[..75] + "..."
                 : content;
+
+            note.Date = DateTime.Now.ToString("MMM dd");
         }
         public void DeleteNote(NotePreview note)
         {

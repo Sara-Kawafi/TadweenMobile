@@ -1,25 +1,74 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
-namespace TadweenMobile.Models
+namespace TadweenMobile.Models;
+
+public class NotePreview : INotifyPropertyChanged
 {
-    public class NotePreview
+    private string _title;
+    private string _preview;
+    private string _date;
+    private string _content;
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public string Title
     {
-        public string Title { get; set; }
-        public string Preview { get; set; }
-        public string Date { get; set; }
-        public string Content { get; set; }
-
-        public NotePreview(string title, string content, string date)
+        get => _title;
+        set
         {
-            Title = title;
-            Content = content;
-            Date = date;
-
-            Preview = content.Length > 75
-                ? content[..75] + "..."
-                : content;
+            _title = value;
+            OnPropertyChanged();
         }
+    }
+
+    public string Preview
+    {
+        get => _preview;
+        set
+        {
+            _preview = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public string Date
+    {
+        get => _date;
+        set
+        {
+            _date = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public string Content
+    {
+        get => _content;
+        set
+        {
+            _content = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public NotePreview(string title, string content, string date)
+    {
+        _title = title;
+        _content = content;
+        _date = date;
+
+        _preview = content.Length > 75
+            ? content[..75] + "..."
+            : content;
+    }
+
+    private void OnPropertyChanged(
+        [CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(
+            this,
+            new PropertyChangedEventArgs(propertyName));
     }
 }
