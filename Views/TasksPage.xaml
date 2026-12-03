@@ -14,7 +14,7 @@
         <!-- Page heading -->
         <Grid
             Grid.Row="0"
-            ColumnDefinitions="*,Auto"
+            ColumnDefinitions="Auto,*,Auto"
             VerticalOptions="Center">
 
             <VerticalStackLayout Spacing="4">
@@ -117,7 +117,7 @@
                         Margin="0,0,0,12">
 
                         <Grid
-                            ColumnDefinitions="Auto,*"
+                            ColumnDefinitions="Auto,*, Auto"
                             ColumnSpacing="12">
 
                             <CheckBox
@@ -152,6 +152,22 @@
                                     TextColor="#105666" />
 
                             </VerticalStackLayout>
+
+                            <Button
+                                Grid.Column="2"
+                                ImageSource="delete_icon.png"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteTaskCommand}"
+                                CommandParameter="{Binding .}"
+                                BackgroundColor="#F5E9E5"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                MinimumWidthRequest="40"
+                                MinimumHeightRequest="40"
+                                Padding="10"
+                                CornerRadius="10"
+                                VerticalOptions="Center"
+                                SemanticProperties.Description="Delete task"
+                                SemanticProperties.Hint="Removes this task" />
 
                         </Grid>
                     </Border>
