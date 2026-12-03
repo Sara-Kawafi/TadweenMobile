@@ -17,10 +17,11 @@ public partial class TaskEditorPage : ContentPage
 
         if (BindingContext is null)
         {
-            BindingContext = Handler?
-                .MauiContext?
-                .Services?
-                .GetRequiredService<TaskEditorViewModel>();
+            BindingContext = Application.Current?
+            .Handler?
+            .MauiContext?
+            .Services?
+            .GetRequiredService<TaskEditorViewModel>();
         }
     }
 }

@@ -1,4 +1,3 @@
-
 using Microsoft.Extensions.DependencyInjection;
 using TadweenMobile.ViewModels;
 
@@ -9,18 +8,11 @@ public partial class TasksPage : ContentPage
     public TasksPage()
     {
         InitializeComponent();
-    }
 
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-
-        if (BindingContext is null)
-        {
-            BindingContext = Handler?
-                .MauiContext?
-                .Services?
-                .GetRequiredService<TasksViewModel>();
-        }
+        BindingContext = Application.Current?
+            .Handler?
+            .MauiContext?
+            .Services?
+            .GetRequiredService<TasksViewModel>();
     }
 }
