@@ -34,5 +34,10 @@ namespace TadweenMobile.Services
 
             Notes.Insert(0, note);
         }
+
+        public void DeleteNote(NotePreview note)
+        {
+            Notes.Remove(note);
+        }
     }
 }
