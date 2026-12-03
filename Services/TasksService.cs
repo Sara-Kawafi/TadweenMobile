@@ -43,4 +43,9 @@ public class TasksService
 
         Tasks.Insert(0, task);
     }
+
+    public void DeleteTask(TaskPreview task)
+    {
+        Tasks.Remove(task);
+    }
 }
