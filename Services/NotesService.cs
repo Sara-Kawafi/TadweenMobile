@@ -6,6 +6,7 @@ namespace TadweenMobile.Services
     public class NotesService
     {
         public ObservableCollection<NotePreview> Notes { get; } = new();
+        public NotePreview? SelectedNote { get; set; }
 
         public NotesService()
         {
@@ -35,6 +36,14 @@ namespace TadweenMobile.Services
             Notes.Insert(0, note);
         }
 
+        public void UpdateNote(NotePreview note, string title, string content)
+        {
+            note.Title = title;
+            note.Content = content;
+            note.Preview = content.Length > 75
+                ? content[..75] + "..."
+                : content;
+        }
         public void DeleteNote(NotePreview note)
         {
             Notes.Remove(note);
