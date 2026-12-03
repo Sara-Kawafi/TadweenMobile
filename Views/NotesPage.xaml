@@ -109,39 +109,54 @@
 
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-
                     <Border
                         BackgroundColor="White"
                         Stroke="#E8E5D9"
                         StrokeThickness="1"
                         StrokeShape="RoundRectangle 14"
-                        Padding="18">
+                        Padding="14"
+                        Margin="0,0,0,12">
 
-                        <Grid RowDefinitions="Auto,Auto,Auto"
-                              RowSpacing="9">
+                        <Grid
+                            ColumnDefinitions="*,Auto"
+                            ColumnSpacing="12">
 
-                            <Label
-                                Text="{Binding Title}"
-                                FontFamily="Fraunces"
-                                FontSize="19"
-                                TextColor="#0A3323"
-                                LineBreakMode="TailTruncation" />
+                            <VerticalStackLayout Spacing="6">
+                                <Label
+                                    Text="{Binding Title}"
+                                    FontFamily="PlusJakartaSans"
+                                    FontSize="15"
+                                    FontAttributes="Bold"
+                                    TextColor="#0A3323" />
 
-                            <Label
-                                Grid.Row="1"
-                                Text="{Binding Preview}"
-                                FontFamily="PlusJakartaSans"
-                                FontSize="13"
-                                TextColor="#74806B"
-                                MaxLines="2"
-                                LineBreakMode="TailTruncation" />
+                                <Label
+                                    Text="{Binding Preview}"
+                                    FontFamily="PlusJakartaSans"
+                                    FontSize="12"
+                                    TextColor="#74806B" />
 
-                            <Label
-                                Grid.Row="2"
-                                Text="{Binding Date}"
-                                FontFamily="PlusJakartaSans"
-                                FontSize="11"
-                                TextColor="#D3968C" />
+                                <Label
+                                    Text="{Binding Date}"
+                                    FontFamily="PlusJakartaSans"
+                                    FontSize="11"
+                                    TextColor="#105666" />
+                            </VerticalStackLayout>
+
+                            <Button
+                                Grid.Column="1"
+                                ImageSource="delete_icon.png"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteNoteCommand}"
+                                CommandParameter="{Binding .}"
+                                BackgroundColor="#F5E9E5"
+                                WidthRequest="40"
+                                HeightRequest="40"
+                                MinimumWidthRequest="40"
+                                MinimumHeightRequest="40"
+                                Padding="10"
+                                CornerRadius="10"
+                                VerticalOptions="Center"
+                                SemanticProperties.Description="Delete note"
+                                SemanticProperties.Hint="Removes this note" />
 
                         </Grid>
                     </Border>
