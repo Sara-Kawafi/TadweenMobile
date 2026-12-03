@@ -67,7 +67,23 @@ public partial class NoteEditorViewModel
         if (string.IsNullOrWhiteSpace(Title))
             return;
 
-        _notesService.AddNote(Title.Trim(), Content.Trim());
+        if (_notesService.SelectedNote is not null)
+        {
+            // Update the existing note
+            _notesService.UpdateNote(
+                _notesService.SelectedNote,
+                Title.Trim(),
+                Content.Trim());
+        }
+        else
+        {
+            // Create a new note
+            _notesService.AddNote(
+                Title.Trim(),
+                Content.Trim());
+        }
+
+        _notesService.SelectedNote = null;
 
         await _navigationService.GoBackAsync();
     }
