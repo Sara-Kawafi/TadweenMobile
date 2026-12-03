@@ -24,7 +24,11 @@ public class NotesViewModel
         _notesService = notesService;
 
         AddNoteCommand = new Command(async () =>
-            await _navigationService.NavigateToAsync(AppRoutes.NoteEditor));
+        {
+            _notesService.SelectedNote = null;
+
+            await _navigationService.NavigateToAsync(AppRoutes.NoteEditor);
+        });
 
         EditNoteCommand = new Command<NotePreview>(async (note) =>
         {
