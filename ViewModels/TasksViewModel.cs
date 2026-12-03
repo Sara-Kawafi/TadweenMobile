@@ -16,6 +16,7 @@ public class TasksViewModel
         => _tasksService.Tasks;
 
     public ICommand AddTaskCommand { get; }
+    public ICommand DeleteTaskCommand { get; }
 
     public TasksViewModel(
         INavigationService navigationService,
@@ -25,7 +26,12 @@ public class TasksViewModel
         _tasksService = tasksService;
 
         AddTaskCommand = new Command(async () =>
-            await _navigationService.NavigateToAsync(
-                AppRoutes.TaskEditor));
+            await _navigationService.NavigateToAsync(AppRoutes.TaskEditor));
+
+        DeleteTaskCommand = new Command<TaskPreview>((task) =>
+        {
+            if (task is not null)
+                _tasksService.DeleteTask(task);
+        });
     }
 }
