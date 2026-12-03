@@ -1,12 +1,164 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TadweenMobile.Views.TasksPage"
-             Title="TasksPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage
+    x:Class="TadweenMobile.Views.TasksPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#FCFBF4"
+    Shell.NavBarIsVisible="False">
+
+    <Grid
+        Padding="24,30"
+        RowDefinitions="Auto,Auto,*"
+        RowSpacing="24">
+
+        <!-- Page heading -->
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="*,Auto"
+            VerticalOptions="Center">
+
+            <VerticalStackLayout Spacing="4">
+                <Label
+                    Text="One step at a time"
+                    FontFamily="PlusJakartaSans"
+                    FontSize="13"
+                    TextColor="#105666" />
+
+                <Label
+                    Text="My Tasks"
+                    FontFamily="Fraunces"
+                    FontSize="32"
+                    TextColor="#0A3323" />
+            </VerticalStackLayout>
+
+            <Button
+                Grid.Column="1"
+                Text="+"
+                Command="{Binding AddTaskCommand}"
+                BackgroundColor="#0A3323"
+                TextColor="#FCFBF4"
+                FontFamily="PlusJakartaSans"
+                FontSize="26"
+                WidthRequest="50"
+                HeightRequest="50"
+                MinimumWidthRequest="50"
+                MinimumHeightRequest="50"
+                Padding="0"
+                CornerRadius="25"
+                HorizontalOptions="End"
+                VerticalOptions="Center"
+                SemanticProperties.Description="Add a new task"
+                SemanticProperties.Hint="Opens the task editor" />
+        </Grid>
+
+        <!-- Section heading -->
+        <Grid
+            Grid.Row="1"
+            ColumnDefinitions="*,Auto">
+
+            <Label
+                Text="Your to-do list"
+                FontFamily="Fraunces"
+                FontSize="21"
+                TextColor="#0A3323" />
+
+            <Label
+                Grid.Column="1"
+                Text="Stay organized"
+                FontFamily="PlusJakartaSans"
+                FontSize="12"
+                TextColor="#74806B"
+                VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Tasks list -->
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Tasks}"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout
+                    Spacing="12"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                    <Label
+                        Text="✓"
+                        FontSize="42"
+                        TextColor="#839958"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        Text="Make room for your next task"
+                        FontFamily="Fraunces"
+                        FontSize="21"
+                        TextColor="#0A3323"
+                        HorizontalTextAlignment="Center" />
+
+                    <Label
+                        Text="Add a task whenever you're ready."
+                        FontFamily="PlusJakartaSans"
+                        FontSize="13"
+                        TextColor="#74806B"
+                        HorizontalTextAlignment="Center" />
+
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        BackgroundColor="White"
+                        Stroke="#E8E5D9"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14"
+                        Margin="0,0,0,12">
+
+                        <Grid
+                            ColumnDefinitions="Auto,*"
+                            ColumnSpacing="12">
+
+                            <CheckBox
+                                Grid.Column="0"
+                                IsChecked="{Binding IsCompleted, Mode=TwoWay}"
+                                Color="#839958"
+                                VerticalOptions="Start"
+                                SemanticProperties.Description="Mark task as completed" />
+
+                            <VerticalStackLayout
+                                Grid.Column="1"
+                                Spacing="6">
+
+                                <Label
+                                    Text="{Binding Title}"
+                                    FontFamily="PlusJakartaSans"
+                                    FontSize="15"
+                                    FontAttributes="Bold"
+                                    TextColor="#0A3323" />
+
+                                <Label
+                                    Text="{Binding Description}"
+                                    FontFamily="PlusJakartaSans"
+                                    FontSize="12"
+                                    TextColor="#74806B"
+                                    LineBreakMode="WordWrap" />
+
+                                <Label
+                                    Text="{Binding DueDate, StringFormat='Due: {0}'}"
+                                    FontFamily="PlusJakartaSans"
+                                    FontSize="11"
+                                    TextColor="#105666" />
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
 </ContentPage>
