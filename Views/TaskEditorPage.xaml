@@ -1,12 +1,143 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="TadweenMobile.Views.TaskEditorPage"
-             Title="TaskEditorPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage
+    x:Class="TadweenMobile.Views.TaskEditorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#FCFBF4"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <Grid Padding="24,30"
+              RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+              RowSpacing="24">
+
+            <!-- Header -->
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="Auto,*"
+                  ColumnSpacing="16">
+
+                <Button
+                    Text="←"
+                    FontSize="24"
+                    TextColor="#0A3323"
+                    BackgroundColor="Transparent"
+                    WidthRequest="48"
+                    HeightRequest="48"
+                    Command="{Binding CancelCommand}"
+                    SemanticProperties.Description="Go back" />
+
+                <Label
+                    Grid.Column="1"
+                    Text="New Task"
+                    FontFamily="Fraunces"
+                    FontSize="27"
+                    TextColor="#0A3323"
+                    VerticalOptions="Center"
+                    SemanticProperties.HeadingLevel="Level1" />
+
+            </Grid>
+
+            <!-- Task title -->
+            <VerticalStackLayout Grid.Row="1" Spacing="10">
+
+                <Label
+                    Text="Task title"
+                    FontFamily="PlusJakartaSans"
+                    FontSize="14"
+                    TextColor="#0A3323" />
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E8E5D9"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14,4">
+
+                    <Entry
+                        Placeholder="What do you need to do?"
+                        FontFamily="PlusJakartaSans"
+                        FontSize="14"
+                        TextColor="#0A3323"
+                        PlaceholderColor="#999999"
+                        BackgroundColor="Transparent"
+                        Text="{Binding Title, Mode=TwoWay}"
+                        SemanticProperties.Description="Task title" />
+
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Due date -->
+            <VerticalStackLayout Grid.Row="2" Spacing="10">
+
+                <Label
+                    Text="Due date"
+                    FontFamily="PlusJakartaSans"
+                    FontSize="14"
+                    TextColor="#0A3323" />
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E8E5D9"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="12">
+
+                    <DatePicker
+                        FontFamily="PlusJakartaSans"
+                        FontSize="14"
+                        TextColor="#0A3323"
+                        BackgroundColor="Transparent"
+                        Date="{Binding DueDate, Mode=TwoWay}" />
+
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Description -->
+            <VerticalStackLayout Grid.Row="3" Spacing="10">
+
+                <Label
+                    Text="Description (optional)"
+                    FontFamily="PlusJakartaSans"
+                    FontSize="14"
+                    TextColor="#0A3323" />
+
+                <Border
+                    BackgroundColor="White"
+                    Stroke="#E8E5D9"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="12">
+
+                    <Editor
+                        Placeholder="Add some details..."
+                        FontFamily="PlusJakartaSans"
+                        FontSize="14"
+                        TextColor="#0A3323"
+                        PlaceholderColor="#999999"
+                        BackgroundColor="Transparent"
+                        AutoSize="TextChanges"
+                        MinimumHeightRequest="120"
+                        Text="{Binding Description, Mode=TwoWay}"
+                        SemanticProperties.Description="Task description" />
+
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Save button -->
+            <Button
+                Grid.Row="4"
+                Text="Save Task"
+                FontFamily="PlusJakartaSans"
+                FontSize="15"
+                FontAttributes="Bold"
+                TextColor="White"
+                BackgroundColor="#0A3323"
+                CornerRadius="12"
+                HeightRequest="54"
+                Command="{Binding SaveCommand}"
+                SemanticProperties.Hint="Save this task and return to your task list" />
+
+        </Grid>
+    </ScrollView>
+
 </ContentPage>
