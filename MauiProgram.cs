@@ -32,6 +32,7 @@ namespace TadweenMobile
             builder.Services.AddTransient<NoteEditorViewModel>();
             builder.Services.AddTransient<NotesViewModel>();
             builder.Services.AddTransient<TasksViewModel>();
+            builder.Services.AddTransient<TaskEditorViewModel>();
 
 #if DEBUG
             builder.Logging.AddDebug();
