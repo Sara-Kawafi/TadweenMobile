@@ -41,15 +41,25 @@ public partial class NoteEditorViewModel
     public ICommand CancelCommand { get; }
 
     public NoteEditorViewModel(
-        NotesService notesService,
-        INavigationService navigationService)
+    NotesService notesService,
+    INavigationService navigationService)
     {
         _notesService = notesService;
         _navigationService = navigationService;
 
+        if (_notesService.SelectedNote is not null)
+        {
+            Title = _notesService.SelectedNote.Title;
+            Content = _notesService.SelectedNote.Content;
+        }
+
         SaveCommand = new Command(async () => await SaveAsync());
+
         CancelCommand = new Command(async () =>
-            await _navigationService.GoBackAsync());
+        {
+            _notesService.SelectedNote = null;
+            await _navigationService.GoBackAsync();
+        });
     }
 
     private async Task SaveAsync()
